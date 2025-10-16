@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import { BOX_SIZE, GRID_SIZE } from "../utils/constants";
 
 export default function GridGame({ board, puzzle, selected, setSelected, handleInput, greenCount }) {
 
@@ -11,15 +12,15 @@ export default function GridGame({ board, puzzle, selected, setSelected, handleI
                             <tr key={rowIndex}>
                                 {row.map((cell, cellIndex) => {
                                     const isPrefilled = puzzle[rowIndex][cellIndex] !== null;
-                                    const cIdx = rowIndex*9 + cellIndex;
+                                    const cIdx = rowIndex * GRID_SIZE + cellIndex;
                                     return (
                                         <td key={cellIndex}
                                             className={classNames('column', {
                                                 'same-row': selected && rowIndex === selected[0],
                                                 'same-col': selected && cellIndex === selected[1],
                                                 'same-box': selected &&
-                                                    Math.floor(rowIndex / 3) === Math.floor(selected[0] / 3) &&
-                                                    Math.floor(cellIndex / 3) === Math.floor(selected[1] / 3),
+                                                    Math.floor(rowIndex / BOX_SIZE) === Math.floor(selected[0] / BOX_SIZE) &&
+                                                    Math.floor(cellIndex / BOX_SIZE) === Math.floor(selected[1] / BOX_SIZE),
                                                 'green': cIdx < greenCount,
                                             })}
                                         >

@@ -2,23 +2,25 @@ import { useEffect, useState } from "react";
 import GridGame from "./components/GridGame";
 import Controls from "./components/Controls";
 import Status from "./components/Status";
-import { fetchSudoku } from "./fetch-sudoku";
+import { fetchSudoku } from "./utils/fetch-sudoku";
+import Signature from "./components/Signature";
+import { GRID_SIZE, MESSAGES, TOTAL_CELLS } from "./utils/constants";
 
 export default function App() {
   const [board, setBoard] = useState(
-    Array(9)
+    Array(GRID_SIZE)
       .fill(null)
-      .map(() => Array(9).fill(null)));
+      .map(() => Array(GRID_SIZE).fill(null)));
 
   const [puzzle, setPuzzle] = useState(
-    Array(9)
+    Array(GRID_SIZE)
       .fill(null)
-      .map(() => Array(9).fill(null)));
+      .map(() => Array(GRID_SIZE).fill(null)));
 
   const [solution, setSolution] = useState(
-    Array(9)
+    Array(GRID_SIZE)
       .fill(null)
-      .map(() => Array(9).fill(null)));
+      .map(() => Array(GRID_SIZE).fill(null)));
 
 
   const [status, setStatus] = useState('');
@@ -58,19 +60,19 @@ export default function App() {
     if (animationInterval) clearInterval(animationInterval);
 
     const flatBoard = board.flat();
-    
+
     if (flatBoard.some(cell => cell === null)) {
-        setStatus('Please fill all cells first.');
-        return;
+      setStatus(`${MESSAGES.FILL_ALL_CELLS}`);
+      return;
     }
 
     const flatSolution = solution.flat();
 
     if (flatBoard.every((cell, i) => cell === flatSolution[i])) {
-      setStatus('Correct!');
+      setStatus(`${MESSAGES.CORRECT}`);
 
       let count = 0;
-      const totalCells = 81;
+      const totalCells = TOTAL_CELLS;
 
       const interval = setInterval(() => {
         count++;
@@ -82,7 +84,7 @@ export default function App() {
       }, 30);
       setAnimationInterval(interval);
     } else {
-      setStatus('Incorrect, try again.');
+      setStatus(`${MESSAGES.INCORRECT}`);
       setGreenCount(0);
     }
   }
@@ -106,12 +108,13 @@ export default function App() {
     });
   }
 
-  if(error){
+  if (error) {
     return <div className="error">{error}</div>
   }
 
   return (
     <div className="containerApp">
+      <Status status={status} />
       <h1>Sudoku</h1>
       <GridGame
         board={board}
@@ -126,7 +129,7 @@ export default function App() {
         handleReset={handleReset}
         handleNewPuzzle={handleNewPuzzle}
       />
-      <Status status={status} />
+      <Signature/>
     </div>
   )
 }

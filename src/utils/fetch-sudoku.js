@@ -1,3 +1,5 @@
+import { MESSAGES } from "./constants";
+
 const SUDOKU_API = 'https://sudoku-api.vercel.app/api/dosuku?query={newboard(limit:1){grids{value,solution}}}';
 
 export const fetchSudoku = async ({ 
@@ -15,13 +17,13 @@ export const fetchSudoku = async ({
         const res = await fetch(SUDOKU_API);
 
          if (!res.ok) {
-            throw new Error(`HTTP error! status: ${res.status}`);
+            throw new Error(`${MESSAGES.HTTP_ERROR}: ${res.status}`);
         }
 
         const data = await res.json();
 
         if (!data.newboard?.grids?.[0]) {
-            throw new Error('Invalid data format');
+            throw new Error(`${MESSAGES.INVALID_FORMAT}`);
         }
 
         const grid = data.newboard.grids[0];
@@ -33,6 +35,6 @@ export const fetchSudoku = async ({
         setBoard(puzzle.map((row)=> [...row]));
         setSelected(null);
     } catch (e) {
-        setError(`Failed to fetch puzzle.', ${e.message}`);
+        setError(`${MESSAGES.FETCH_ERROR}', ${e.message}`);
     }
 }
