@@ -7,7 +7,8 @@ export default function Status({ status }) {
     return (
         <div className={classNames('status', {
             'st-cor': status === `${MESSAGES.CORRECT}`,
-            'st-incor': status !== `${MESSAGES.CORRECT}`,
+            'st-incor': status === `${MESSAGES.INCORRECT}`,
+            'st-fill-cells': status === `${MESSAGES.FILL_ALL_CELLS}`,
         })}>
             {status}
         </div>

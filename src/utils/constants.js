@@ -5,6 +5,7 @@ export const MESSAGES = {
   FETCH_ERROR: 'Failed to fetch puzzle',
   INVALID_FORMAT: 'Invalid data format',
   HTTP_ERROR: 'HTTP error! status',
+  UNKNOWN: 'Unknown',
 };
 
 export const DIFFICULTIES = {
