@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { GRID_SIZE, MESSAGES, TOTAL_CELLS } from "./utils/constants";
+import { fetchSudoku } from "./utils/fetch-sudoku";
 import GridGame from "./components/GridGame";
 import Controls from "./components/Controls";
 import Status from "./components/Status";
-import { fetchSudoku } from "./utils/fetch-sudoku";
 import Signature from "./components/Signature";
-import { GRID_SIZE, MESSAGES, TOTAL_CELLS } from "./utils/constants";
+import DifficultySelector from "./components/DifficultySelector";
+
 
 export default function App() {
   const [board, setBoard] = useState(
@@ -25,21 +27,22 @@ export default function App() {
 
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
+  const [greenCount, setGreenCount] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [animationInterval, setAnimationInterval] = useState(null);
+  const [difficulty, setDifficulty] = useState(`${MESSAGES.UNKNOWN}`);
 
   useEffect(() => {
     fetchSudoku({
       setError,
       setStatus,
+      setDifficulty,
       setPuzzle,
       setSolution,
       setBoard,
       setSelected,
     });
   }, [])
-
-  const [greenCount, setGreenCount] = useState(0);
-  const [selected, setSelected] = useState(null);
-  const [animationInterval, setAnimationInterval] = useState(null);
 
 
   function handleInput(rowIndex, cellIndex, value) {
@@ -101,6 +104,7 @@ export default function App() {
     fetchSudoku({
       setError,
       setStatus,
+      setDifficulty,
       setPuzzle,
       setSolution,
       setBoard,
@@ -116,6 +120,7 @@ export default function App() {
     <div className="containerApp">
       <Status status={status} />
       <h1>Sudoku</h1>
+      <DifficultySelector difficulty={difficulty} />
       <GridGame
         board={board}
         puzzle={puzzle}
@@ -129,7 +134,7 @@ export default function App() {
         handleReset={handleReset}
         handleNewPuzzle={handleNewPuzzle}
       />
-      <Signature/>
+      <Signature />
     </div>
   )
 }

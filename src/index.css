@@ -127,6 +127,9 @@ input:focus{
 .st-incor{
   background-color: rgb(140, 18, 18);
 }
+.st-fill-cells{
+  background-color: rgb(121, 97, 3);
+}
 
 button {
   font-size: 1rem;
@@ -149,6 +152,21 @@ button:active {
 .error{
   color: rgb(167, 2, 2);
   font-weight: bold;
+}
+
+.difficulty-badge {
+  margin-bottom: 20px;
+}
+
+.difficulty-label{
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
 footer {
